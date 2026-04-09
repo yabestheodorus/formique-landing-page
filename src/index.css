@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  /* Fluid typography: 16px at 320px -> 20px at 1920px */
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.25rem);
+}
+
+
+html,
+body {
+  height: auto;
+}
+
+
+
+@theme {
+  --font-clash: "ClashDisplay", sans-serif;
+  --font-satoshi: "Satoshi", sans-serif;
+
+  --color-primary: #1B3022;
+  --color-secondary: #D4AF37;
+  --color-tertiary: #F5F5DC;
+  --color-surface: #F3F0EC;
+  --color-on-surface: #111111;
+  --color-on-primary: #FFFFFF;
+
+  --color-surface-container-low: #F4F3F1;
+  --color-surface-container-highest: #E3E2E0;
+}
+
+
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('../fonts/clashdisplay/ClashDisplay-Regular.woff2') format('woff2'),
+    url('../fonts/clashdisplay/ClashDisplay-Regular.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('../fonts/clashdisplay/ClashDisplay-Medium.woff2') format('woff2'),
+    url('../fonts/clashdisplay/ClashDisplay-Medium.woff') format('woff');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('../fonts/clashdisplay/ClashDisplay-Semibold.woff2') format('woff2'),
+    url('../fonts/clashdisplay/ClashDisplay-Semibold.woff') format('woff');
+  font-weight: 600;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../fonts/satoshi/Satoshi-Light.woff2') format('woff2'),
+    url('../fonts/satoshi/Satoshi-Light.woff') format('woff'),
+    url('../fonts/satoshi/Satoshi-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../fonts/satoshi/Satoshi-LightItalic.woff2') format('woff2'),
+    url('../fonts/satoshi/Satoshi-LightItalic.woff') format('woff'),
+    url('../fonts/satoshi/Satoshi-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../fonts/satoshi/Satoshi-Regular.woff2') format('woff2'),
+    url('../fonts/satoshi/Satoshi-Regular.woff') format('woff'),
+    url('../fonts/satoshi/Satoshi-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../fonts/satoshi/Satoshi-Italic.woff2') format('woff2'),
+    url('../fonts/satoshi/Satoshi-Italic.woff') format('woff'),
+    url('../fonts/satoshi/Satoshi-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../fonts/satoshi/Satoshi-Medium.woff2') format('woff2'),
+    url('../fonts/satoshi/Satoshi-Medium.woff') format('woff'),
+    url('../fonts/satoshi/Satoshi-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../fonts/satoshi/Satoshi-MediumItalic.woff2') format('woff2'),
+    url('../fonts/satoshi/Satoshi-MediumItalic.woff') format('woff'),
+    url('../fonts/satoshi/Satoshi-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../fonts/satoshi/Satoshi-Bold.woff2') format('woff2'),
+    url('../fonts/satoshi/Satoshi-Bold.woff') format('woff'),
+    url('../fonts/satoshi/Satoshi-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../fonts/satoshi/Satoshi-BoldItalic.woff2') format('woff2'),
+    url('../fonts/satoshi/Satoshi-BoldItalic.woff') format('woff'),
+    url('../fonts/satoshi/Satoshi-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../fonts/satoshi/Satoshi-Black.woff2') format('woff2'),
+    url('../fonts/satoshi/Satoshi-Black.woff') format('woff'),
+    url('../fonts/satoshi/Satoshi-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../fonts/satoshi/Satoshi-BlackItalic.woff2') format('woff2'),
+    url('../fonts/satoshi/Satoshi-BlackItalic.woff') format('woff'),
+    url('../fonts/satoshi/Satoshi-BlackItalic.ttf') format('truetype');
+  font-weight: 900;
+  font-display: swap;
+  font-style: italic;
+}
