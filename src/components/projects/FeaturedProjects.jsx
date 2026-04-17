@@ -103,11 +103,11 @@ const FeaturedProjects = () => {
   }, { scope: titleRef });
 
   return (
-    <section className='w-screen h-dvh bg-surface flex flex-col p-8'>
+    <section className='w-screen min-h-dvh h-auto bg-surface flex flex-col p-8'>
 
       <div className='w-full h-px bg-on-surface/10 mb-5' />
 
-      <div className='w-full flex flex-col md:flex-row items-start border-b border-on-surface/10 pb-36'>
+      <div className='w-full flex flex-col md:flex-row items-start border-b border-on-surface/10 pb-10 md:pb-36'>
         <div className='w-full md:w-5/12 flex items-center font-satoshi font-medium gap-x-2 text-primary'>
           <StarIcon />
           Our Designed Living
@@ -133,27 +133,24 @@ const FeaturedProjects = () => {
         <NavLink to={'/details'} >
           <div
             key={house.id}
-            className="group flex items-center justify-between border-b border-on-surface/10 hover:border-primary py-10 select-none cursor-pointer transition-colors duration-500"
+            className="group flex flex-col md:flex-row md:items-center justify-between border-b border-on-surface/10 hover:border-primary py-6 md:py-10 select-none cursor-pointer transition-colors duration-500"
           >
 
-            <div className='w-5/12 text-on-surface/40 group-hover:text-on-surface flex items-center gap-x-4 transition-colors duration-500' >
-              <h2 className="text-2xl font-light font-clash uppercase tracking-tight ">
+            <div className='w-full md:w-5/12 text-on-surface/40 group-hover:text-on-surface flex items-center gap-x-4 transition-colors duration-500' >
+              <h2 className="text-2xl font-light font-clash uppercase tracking-tight">
                 {house.name}
               </h2>
               <span className="text-sm font-clash mt-0.5 opacity-50">
                 {house.landSize} / {house.buildingSize}
               </span>
-
             </div>
 
+            <div className='w-full md:w-7/12 flex items-center gap-x-4 md:gap-x-8 pr-0 md:pr-4 mt-3 md:mt-0'>
 
-            <div className='w-7/12 flex items-center gap-x-8 pr-4'>
-
-
-              {/* Highlights */}
-              <div className="flex items-center gap-x-3 ">
+              {/* Highlights — hidden on mobile to avoid overflow */}
+              <div className="hidden md:flex items-center gap-x-3">
                 {house.highlights.map((item, i) => (
-                  <span key={i} className="text-[10px] border border-on-surface/10 px-3 py-1 rounded-full uppercase text-on-surface/40 group-hover:text-secondary group-hover:border-secondary transition-all duration-500 font-clash tracking-widest ">
+                  <span key={i} className="text-[10px] border border-on-surface/10 px-3 py-1 rounded-full uppercase text-on-surface/40 group-hover:text-secondary group-hover:border-secondary transition-all duration-500 font-clash tracking-widest">
                     {item}
                   </span>
                 ))}
@@ -167,7 +164,6 @@ const FeaturedProjects = () => {
               </div>
 
               <BsArrowReturnRight className='text-on-surface/20 group-hover:text-primary group-hover:translate-x-2 transition-all duration-500' />
-
 
             </div>
 

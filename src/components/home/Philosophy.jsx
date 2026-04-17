@@ -109,19 +109,19 @@ const Philosophy = ({ addToRefs, contentRefs }) => {
   return (
     <section className="bg-surface w-screen overflow-hidden">
 
-      <div ref={(el) => addToRefs(el, contentRefs)} className='w-full grid grid-cols-1 md:grid-cols-4 gap-16 p-28 z-20' >
+      <div ref={(el) => addToRefs(el, contentRefs)} className='w-full grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-16 p-8 md:p-28 z-20' >
 
         {/* empty space */}
         <div className='md:col-span-1 '>&nbsp;</div>
 
-        <div ref={titleRef} className='md:col-span-3   font-clash text-9xl font-[500] '>Intentional <br />   Vision of <br /> Living</div>
+        <div ref={titleRef} className='md:col-span-3 font-clash text-fluid-display font-medium'>Intentional <br />   Vision of <br /> Living</div>
 
-        <div className='md:col-span-1  flex font-satoshi font-[500] md:justify-end items-start gap-x-2 text-primary'>
+        <div className='md:col-span-1 flex font-satoshi font-medium md:justify-end items-start gap-x-2 text-primary'>
           <StarIcon />
           Philosophy
         </div>
 
-        <div className='md:col-span-3   font-satoshi text-md font-[400] max-w-xl text-on-surface/60'>We approach architecture as a balance between structure and emotion. Every line has purpose. Every space invites living. Every material is chosen with care, responding to light, texture, and scale. We design spaces that breathe—where functionality meets poetry, and each corner holds a quiet narrative. Architecture, for us, is not just about building, but about creating environments that resonate, adapt, and inspire those who inhabit them.</div>
+        <div className='md:col-span-3 font-satoshi text-md font-normal max-w-xl text-on-surface/60'>We approach architecture as a balance between structure and emotion. Every line has purpose. Every space invites living. Every material is chosen with care, responding to light, texture, and scale. We design spaces that breathe—where functionality meets poetry, and each corner holds a quiet narrative. Architecture, for us, is not just about building, but about creating environments that resonate, adapt, and inspire those who inhabit them.</div>
 
       </div>
 

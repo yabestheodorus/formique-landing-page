@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from 'react'
+import { startTransition, useEffect, useRef, useState } from 'react'
 import Navbar from './components/Navbar'
 import Home from './components/Home';
 import About from './components/About';
@@ -7,11 +7,12 @@ import Contact from './components/Contact';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import TransitionLayer from './components/TransitionLayer';
 import ResidentDetail from './components/details/ResidentDetail';
-import SmoothScrollProvider from './components/SmoothScrollProvider';
+import SmoothScrollProvider, { useLenis } from './components/SmoothScrollProvider';
 
 
-function App() {
+function AppContent() {
 
+  const lenisRef = useLenis();
   const contentWrapperRef = useRef(null)
   const bgRefs = useRef([]);
   const contentRefs = useRef([]);
@@ -36,20 +37,17 @@ function App() {
 
   useEffect(() => {
     const currentIndex = window.history.state?.idx || 0;
-
-    if (currentIndex > prevIndex.current) {
-      setDirection(1); // forward
-    } else if (currentIndex < prevIndex.current) {
-      setDirection(-1); // backward
-    }
-
+    const newDirection = currentIndex > prevIndex.current ? 1 : currentIndex < prevIndex.current ? -1 : direction;
     prevIndex.current = currentIndex;
 
     if (location.pathname !== displayLocation.pathname && !isAnimating) {
-      setNextLocation(location);
-      setIsAnimating(true);
+      startTransition(() => {
+        setDirection(newDirection);
+        setNextLocation(location);
+        setIsAnimating(true);
+      });
     }
-  }, [location, isAnimating, displayLocation]);
+  }, [location, isAnimating, displayLocation, direction]);
 
   const renderRoutes = (loc) => (
     <Routes location={loc}>
@@ -61,39 +59,44 @@ function App() {
   );
 
   return (
-    <SmoothScrollProvider>
-      <main className='w-full overflow-x-hidden'>
-        <Navbar
-          contentWrapperRef={contentWrapperRef}
-          bgRefs={bgRefs}
-          contentRefs={contentRefs}
-        />
+    <main className='w-full overflow-x-hidden'>
+      <Navbar
+        contentWrapperRef={contentWrapperRef}
+        bgRefs={bgRefs}
+        contentRefs={contentRefs}
+      />
 
-        <div ref={contentWrapperRef} >
-          <div className="absolute inset-0">
-            {renderRoutes(displayLocation)}
-          </div>
-
-
-          {/* TRANSITION LAYER */}
-          {isAnimating && nextLocation && (
-            <TransitionLayer
-              key={nextLocation.pathname}
-              direction={direction}
-              onFinish={() => {
-                setDisplayLocation(nextLocation);
-                setNextLocation(null);
-                setIsAnimating(false);
-              }}
-            >
-              {renderRoutes(nextLocation)}
-            </TransitionLayer>
-          )}
+      <div ref={contentWrapperRef} >
+        <div className="absolute inset-0">
+          {renderRoutes(displayLocation)}
         </div>
-      </main>
 
+        {/* TRANSITION LAYER */}
+        {isAnimating && nextLocation && (
+          <TransitionLayer
+            key={nextLocation.pathname}
+            direction={direction}
+            onFinish={() => {
+              lenisRef?.current?.scrollTo(0, { immediate: true });
+              setDisplayLocation(nextLocation);
+              setNextLocation(null);
+              setIsAnimating(false);
+            }}
+          >
+            {renderRoutes(nextLocation)}
+          </TransitionLayer>
+        )}
+      </div>
+    </main>
+  );
+}
+
+function App() {
+  return (
+    <SmoothScrollProvider>
+      <AppContent />
     </SmoothScrollProvider>
-  )
+  );
 }
 
 export default App

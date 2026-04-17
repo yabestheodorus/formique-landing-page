@@ -86,7 +86,7 @@ const Stats = ({ addToRefs, contentRefs }) => {
           ref={(el) => addToRefs(el, contentRefs)}
           className="max-w-3/5 flex flex-col  p-4 relative mx-auto my-auto">
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center mt-20">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
 
             <div>
               <p ref={clusterStatRef} className="font-title text-on-primary text-4xl font-semibold">15+</p>
